@@ -19,4 +19,3 @@ if __name__ == "__main__":
     print("Массив:", arr)
     print("Целевая сумма:", target)
     print("Уникальные пары:", find_pairs(arr, target))
-    # Вывод: [[1, 5], [-1, 7], [3, 3]]
