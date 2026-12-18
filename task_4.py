@@ -1,8 +1,4 @@
 def find_pairs(arr, target):
-    """
-    Находит все уникальные пары чисел в массиве,
-    сумма которых равна target.
-    """
     seen = set()
     pairs = set()
     for num in arr:
