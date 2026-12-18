@@ -1,15 +1,22 @@
-def remove_duplicates(arr):
+def find_pairs(arr, target):
+    """
+    Находит все уникальные пары чисел в массиве,
+    сумма которых равна target.
+    """
     seen = set()
-    result = []
-    for item in arr:
-        if item not in seen:
-            seen.add(item)
-            result.append(item)
-    return result
+    pairs = set()
+    for num in arr:
+        complement = target - num
+        if complement in seen:
+            pairs.add(tuple(sorted((num, complement))))
+        seen.add(num)
+    return [list(p) for p in pairs]
 
 
 if __name__ == "__main__":
-    original = [1, 2, 2, 3, 4, 4, 5, 1, 6, 3]
-    print("Исходный массив:", original)
-    print("Без дубликатов: ", remove_duplicates(original))
-    
+    arr = [1, 5, 7, -1, 5, 3, 3]
+    target = 6
+    print("Массив:", arr)
+    print("Целевая сумма:", target)
+    print("Уникальные пары:", find_pairs(arr, target))
+    # Вывод: [[1, 5], [-1, 7], [3, 3]]
